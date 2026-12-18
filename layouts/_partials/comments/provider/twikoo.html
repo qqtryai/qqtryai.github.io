@@ -2,7 +2,7 @@
 {{- $envId := "" -}}
 {{- with $t -}}{{- $envId = .envId | default "" -}}{{- end -}}
 {{- if ne $envId "" -}}
-<script src="{{ "js/twikoo.min.js" | relURL }}"></script>
+<script src="{{ "js/twikoo.all.min.js" | relURL }}"></script>
 <div id="tcomment"></div>
 <style>
     .twikoo {
