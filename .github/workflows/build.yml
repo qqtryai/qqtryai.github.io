@@ -27,8 +27,10 @@ jobs:
 
       - name: Install Dart Sass
         run: |
-          npm install --no-save --no-package-lock sass
-          echo "$PWD/node_modules/.bin" >> "$GITHUB_PATH"
+          curl -fsSL -o /tmp/dart-sass.tar.gz https://github.com/sass/dart-sass/releases/download/2.1.0/dart-sass-2.1.0-linux-x64.tar.gz
+          mkdir -p "$HOME/dart-sass"
+          tar -xzf /tmp/dart-sass.tar.gz -C "$HOME/dart-sass" --strip-components=1
+          echo "$HOME/dart-sass" >> "$GITHUB_PATH"
 
       - name: Build site
         run: |
