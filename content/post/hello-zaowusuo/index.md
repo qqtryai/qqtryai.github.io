@@ -28,7 +28,7 @@ tags:
 | 生成 | [Hugo](https://gohugo.io/) | 单二进制、构建只需几百毫秒 |
 | 主题 | [Stack](https://stack.jimmycai.com/) | 卡片风、支持深色模式和搜索 |
 | 部署 | GitHub Pages | 推代码自动构建 |
-| 评论 | [Twikoo](https://twikoo.js.org/) | 匿名评论，后端跑在国内能访问的边缘节点上 |
+| 评论 | [Twikoo](https://twikoo.js.org/) | 匿名评论、无需登录，后端用 Netlify Functions + MongoDB Atlas 免费额度 |
 
 页面不引用境外字体和第三方统计脚本，前端资源全部跟着站点一起托管。
 

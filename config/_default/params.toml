@@ -46,7 +46,7 @@ favicon = "img/avatar.jpg"
   provider = "twikoo"
 
   [comments.twikoo]
-    # 先留空：等 EdgeOne Pages 上部署好 Twikoo 后端后，把 https://xxx.edgeone.app 填在这里
+    # 待 Netlify 部署好 Twikoo 后端后，把 https://<站点>.netlify.app/.netlify/functions/twikoo 填在这里
     envId = ""
     region = ""
     path = ""
