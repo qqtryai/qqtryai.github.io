@@ -46,8 +46,8 @@ favicon = "img/avatar.jpg"
   provider = "twikoo"
 
   [comments.twikoo]
-    # 待 Netlify 部署好 Twikoo 后端后，把 https://<站点>.netlify.app/.netlify/functions/twikoo 填在这里
-    envId = ""
+    # Twikoo on Netlify（Twikoo 2.0.20 + Netlify Functions + MongoDB Atlas M0 免费版）
+    envId = "https://qqtryai-github-io.netlify.app/.netlify/functions/twikoo"
     region = ""
     path = ""
     lang = "zh-CN"
