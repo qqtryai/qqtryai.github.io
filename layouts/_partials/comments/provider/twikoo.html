@@ -1,0 +1,74 @@
+{{- $t := .Site.Params.comments.twikoo -}}
+{{- $envId := "" -}}
+{{- with $t -}}{{- $envId = .envId | default "" -}}{{- end -}}
+{{- if ne $envId "" -}}
+<script src="{{ "js/twikoo.min.js" | relURL }}"></script>
+<div id="tcomment"></div>
+<style>
+    .twikoo {
+        background-color: var(--card-background);
+        border-radius: var(--card-border-radius);
+        box-shadow: var(--shadow-l1);
+        padding: var(--card-padding);
+    }
+    :root[data-scheme="dark"] {
+        --twikoo-body-text-color-main: rgba(255, 255, 255, 0.9);
+        --twikoo-body-text-color: rgba(255, 255, 255, 0.7);
+    }
+    .twikoo .el-input-group__prepend,
+    .twikoo .tk-action-icon,
+    .twikoo .tk-submit-action-icon,
+    .twikoo .tk-time,
+    .twikoo .tk-comments-no,
+    .twikoo .tk-comments-count {
+        color: var(--twikoo-body-text-color);
+    }
+    .twikoo .el-input__inner,
+    .twikoo .el-textarea__inner,
+    .twikoo .tk-preview-container,
+    .twikoo .tk-content,
+    .twikoo .tk-nick,
+    .twikoo .tk-send,
+    .twikoo .tk-comments-no,
+    .twikoo .el-input__count,
+    .twikoo .tk-submit-action-icon {
+        color: var(--twikoo-body-text-color-main)!important;
+    }
+    .twikoo .el-button{
+        color: var(--twikoo-body-text-color)!important;
+    }
+    .twikoo .el-input__count {
+        color: var(--twikoo-body-text-color) !important;
+    }
+    .OwO .OwO-body {
+        background-color: var(--body-background) !important;
+        color: var(--body-text-color) !important;
+    }
+</style>
+<script>
+    twikoo.init({
+        envId: {{ $envId | jsonify | safeJS }},
+        el: '#tcomment',
+        {{- with $t.region }}
+        region: {{ . | jsonify | safeJS }},
+        {{- end }}
+        {{- with $t.path }}
+        path: {{ . | jsonify | safeJS }},
+        {{- end }}
+        {{- with $t.lang }}
+        lang: {{ . | jsonify | safeJS }},
+        {{- end }}
+    })
+</script>
+{{- else -}}
+<div class="twikoo-pending">💬 评论区正在接入中，稍后开放。</div>
+<style>
+    .twikoo-pending {
+        background-color: var(--card-background);
+        border-radius: var(--card-border-radius);
+        box-shadow: var(--shadow-l1);
+        padding: var(--card-padding);
+        color: var(--body-text-color-50);
+    }
+</style>
+{{- end -}}

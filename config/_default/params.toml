@@ -1,0 +1,53 @@
+mainSections = ["post"]
+rssFullContent = true
+favicon = "img/avatar.jpg"
+
+[dateFormat]
+  published = ":date_long"
+  lastUpdated = ":date_long"
+
+[footer]
+  since = 2026
+  customText = ""
+
+[sidebar]
+  emoji = "🐾"
+  subtitle = "记录造物、代码与胡思乱想"
+  avatar = "img/avatar.jpg"
+  compact = false
+
+[article]
+  headingAnchor = true
+  math = false
+  toc = true
+  readingTime = true
+
+  [article.license]
+    enabled = false
+
+[widgets]
+  homepage = [
+    { type = "search" },
+    { type = "archives", params = { limit = 5 } },
+    { type = "categories", params = { limit = 10 } },
+    { type = "tag-cloud", params = { limit = 20 } },
+  ]
+  page = [{ type = "toc" }]
+
+[colorScheme]
+  toggle = true
+  default = "auto"
+
+[cookies]
+  enabled = false
+
+[comments]
+  enabled = true
+  provider = "twikoo"
+
+  [comments.twikoo]
+    # 先留空：等 EdgeOne Pages 上部署好 Twikoo 后端后，把 https://xxx.edgeone.app 填在这里
+    envId = ""
+    region = ""
+    path = ""
+    lang = "zh-CN"
